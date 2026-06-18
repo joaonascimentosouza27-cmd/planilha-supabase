@@ -1,0 +1,15 @@
+create table public.localizaçao (
+  id serial not null,
+  pais text not null,
+  continente text not null,
+  regiao text not null,
+  cidade text not null,
+  idioma_principal text not null,
+  constraint localizaçao_pkey primary key (id),
+  constraint localizaçao_continente_key unique (continente),
+  constraint localizaçao_cidade_key unique (cidade),
+  constraint localizaçao_pais_key unique (pais),
+  constraint localizaçao_idioma_principal_key unique (idioma_principal),
+  constraint localizaçao_regiao_key unique (regiao),
+  constraint localizaçao_continente_fkey foreign KEY (continente) references tabela_de_gasto (custo_anual_milhoes_usd)
+) TABLESPACE pg_default;
