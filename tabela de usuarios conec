@@ -1,0 +1,13 @@
+create table public._tabela_de_usuarios_conectados (
+  id serial not null,
+  pais text not null,
+  continente text not null,
+  cidades text not null,
+  usuarios_milhoes text not null,
+  constraint _tabela_de_usuarios_conectados_pkey primary key (id),
+  constraint _tabela_de_usuarios_conectados_cidades_key unique (cidades),
+  constraint _tabela_de_usuarios_conectados_continente_key unique (continente),
+  constraint _tabela_de_usuarios_conectados_pais_key unique (pais),
+  constraint _tabela_de_usuarios_conectados_usuarios_milhoes_key unique (usuarios_milhoes),
+  constraint _tabela_de_usuarios_conectados_usuarios_milhoes_fkey foreign KEY (usuarios_milhoes) references "localizaçao" (pais)
+) TABLESPACE pg_default;
