@@ -1,0 +1,12 @@
+create table public.tabela_de_gasto (
+  id serial not null,
+  pais text not null,
+  tipo_de_data_center text not null,
+  consumo_de_agua_milhoes text not null,
+  custo_anual_milhoes_usd text not null,
+  constraint tabela_de_gasto_pkey primary key (id),
+  constraint tabela_de_gasto_consumo_de_agua_milhoes_key unique (consumo_de_agua_milhoes),
+  constraint tabela_de_gasto_custo_anual_milhoes_usd_key unique (custo_anual_milhoes_usd),
+  constraint tabela_de_gasto_tipo_de_data_center_key unique (tipo_de_data_center),
+  constraint tabela_de_gasto_consumo_de_agua_milhoes_fkey foreign KEY (consumo_de_agua_milhoes) references "localizaçao" (pais)
+) TABLESPACE pg_default;
